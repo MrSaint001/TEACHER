@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEACHER — Learning Just Got Smarter</title>
+<meta name="description" content="Meet TEACHER, your smart Telegram learning companion. Practice questions, study, compete and grow together.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --orange:#ff762f;
+ --orange2:#ff9a52;
+ --blue:#244caa;
+ --navy:#172b55;
+ --cream:#fff8ee;
+ --paper:#fffdf9;
+ --ink:#25314a;
+ --muted:#69758a;
+ --green:#27a879;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--cream);
+ color:var(--ink);
+ overflow-x:hidden;
+}
+h1,h2,h3,.brand{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1180px,90%);margin:auto}
+section{position:relative}
+.orange{color:var(--orange)}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ color:var(--orange);font-size:12px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}
+.section-heading{
+ font-size:clamp(36px,5vw,62px);
+ line-height:1.04;letter-spacing:-2px;
+ color:var(--navy);margin:17px 0;
+}
+.section-copy{color:var(--muted);font-size:16px;line-height:1.85;max-width:570px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:10px;padding:15px 24px;border-radius:50px;
+ font-size:14px;font-weight:800;transition:.3s;
+}
+.btn-primary{background:var(--orange);color:white;box-shadow:0 12px 28px #ff762f35}
+.btn-primary:hover{transform:translateY(-4px);background:#ed5e1b}
+.btn-outline{border:1px solid #dce1e9;color:var(--navy);background:white}
+.btn-outline:hover{transform:translateY(-3px);border-color:var(--orange)}
+.pill{border-radius:40px;padding:8px 13px;background:#fff0e5;color:#e96828;font-size:11px;font-weight:800}
+
+/* INTRO */
+.intro{
+ position:fixed;inset:0;z-index:1000;
+ background:#fff5e9;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;transition:opacity .8s,visibility .8s;
+}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-logo{font:900 clamp(42px,8vw,75px) Outfit;color:var(--navy);letter-spacing:-4px}
+.intro-logo span{color:var(--orange)}
+.intro-sub{font-size:12px;letter-spacing:4px;font-weight:800;color:#7b8799;margin-top:10px}
+.intro-line{width:190px;height:5px;background:#f0dfcf;border-radius:20px;margin-top:30px;overflow:hidden}
+.intro-line span{display:block;height:100%;width:0;background:var(--orange);animation:load 2.3s ease forwards}
+@keyframes load{to{width:100%}}
+
+/* NAV */
+nav{
+ position:fixed;z-index:100;top:0;left:0;width:100%;
+ padding:17px 0;background:#fffdf9eF;backdrop-filter:blur(15px);
+ border-bottom:1px solid #eee5d9;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1.5px;color:var(--navy)}
+.brand span{color:var(--orange)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:#58647a;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.menu-toggle{display:none;border:0;background:none;font-size:26px;color:var(--navy)}
+
+/* HERO */
+.hero{
+ min-height:850px;padding:150px 0 90px;
+ display:flex;align-items:center;
+ background:
+ radial-gradient(circle at 75% 40%,#ffdfc4 0,transparent 30%),
+ radial-gradient(circle at 10% 15%,#e4edff 0,transparent 32%),
+ linear-gradient(120deg,#fffaf3,#fff1e5);
+ overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px}
+.hero-copy{position:relative;z-index:3}
+.hero-tag{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:9px 15px;background:white;border:1px solid #f4e5d6;
+ border-radius:30px;font-size:12px;font-weight:800;color:var(--navy);
+ box-shadow:0 6px 20px #243b5c0c;margin-bottom:23px;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#2cb987;box-shadow:0 0 0 5px #2cb98720}
+.hero h1{font-size:clamp(54px,7vw,88px);line-height:.99;letter-spacing:-5px;color:var(--navy)}
+.hero h1 .highlight{color:var(--orange);position:relative}
+.hero-copy p{max-width:490px;color:#647087;line-height:1.9;font-size:16px;margin:25px 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:13px;margin-top:32px;color:#738097;font-size:12px;font-weight:700}
+.proof-icons{display:flex}
+.proof-icons span{
+ width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ background:#e5edff;border:2px solid white;margin-left:-7px;font-size:14px;
+}
+.proof-icons span:first-child{margin-left:0}
+
+/* FLYING BOOK */
+.hero-art{height:550px;position:relative;display:grid;place-items:center}
+.art-circle{
+ position:absolute;width:440px;height:440px;border-radius:50%;
+ background:linear-gradient(145deg,#ffe0c7,#fff1e4);
+ border:1px solid #ffd6b7;
+ box-shadow:0 30px 80px #eaa46b25;
+}
+.art-circle:before,.art-circle:after{
+ content:"";position:absolute;border:1px dashed #f1ad7d;
+ border-radius:50%;inset:24px;
+}
+.art-circle:after{inset:55px;border-style:solid;opacity:.5}
+.book-wrap{
+ position:relative;z-index:3;width:310px;height:250px;
+ perspective:1000px;animation:bookFly 5s ease-in-out infinite;
+}
+.book{
+ position:absolute;inset:0;display:flex;
+ transform:rotate(-12deg) rotateY(-15deg);
+ filter:drop-shadow(0 25px 20px #172b5530);
+}
+.book-page{
+ width:50%;height:100%;background:#fffdf7;
+ border:2px solid #f0d8c0;position:relative;
+ border-radius:8px 2px 2px 8px;overflow:hidden;
+ padding:25px 17px;
+}
+.book-page.right{border-radius:2px 8px 8px 2px;background:#fff9ef}
+.book-page h3{font-size:24px;color:var(--navy);line-height:1.05}
+.book-page p{font-size:10px;line-height:1.7;color:#8790a0;margin-top:14px}
+.book-page .book-label{font-size:9px;font-weight:900;color:var(--orange);letter-spacing:2px}
+.book-page .book-lines{height:5px;border-radius:10px;background:#e8edf5;margin-top:12px}
+.book-page .book-lines:nth-child(3){width:85%}
+.book-page .book-lines:nth-child(4){width:65%}
+.book-page .book-lines:nth-child(5){width:92%}
+.book-spine{position:absolute;left:50%;top:0;bottom:0;width:4px;background:#e6b58f;z-index:2}
+.book-cover{
+ position:absolute;inset:0;border-radius:9px;
+ background:linear-gradient(135deg,#ff7a32,#f35c25);
+ color:white;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;opacity:0;
+ transform:rotateY(-130deg);transform-origin:left;
+ animation:openBook 7s ease-in-out infinite;
+}
+.book-cover strong{font:900 31px Outfit}
+.book-cover small{letter-spacing:3px;font-size:9px;margin-top:8px}
+@keyframes bookFly{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-25px) rotate(4deg)}
+}
+@keyframes openBook{
+ 0%,20%{opacity:0;transform:rotateY(-130deg)}
+ 35%,75%{opacity:1;transform:rotateY(-5deg)}
+ 90%,100%{opacity:0;transform:rotateY(-130deg)}
+}
+.float-item{position:absolute;z-index:4;animation:float 4s ease-in-out infinite}
+.float-item.book-small{top:55px;right:25px;font-size:55px;animation-delay:.6s}
+.float-item.pencil{bottom:60px;left:25px;font-size:46px;animation-delay:1s}
+.float-item.star{top:100px;left:30px;font-size:35px;animation-delay:1.5s}
+.float-item.cap{bottom:75px;right:35px;font-size:49px;animation-delay:.3s}
+@keyframes float{50%{transform:translateY(-18px) rotate(9deg)}}
+.art-note{
+ position:absolute;z-index:5;bottom:45px;left:0;background:white;
+ padding:13px 17px;border-radius:15px;box-shadow:0 12px 35px #172b5517;
+ font-size:12px;font-weight:800;color:var(--navy);
+}
+.art-note span{color:var(--green);display:block;font-size:10px;margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--orange);color:white;overflow:hidden;padding:17px 0;transform:rotate(-1deg) scale(1.02)}
+.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.ticker-track span{font:800 18px Outfit;letter-spacing:1px;padding:0 30px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* INTRO STORY */
+.story{padding:130px 0;background:var(--paper)}
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:70px}
+.story-image{position:relative;height:470px;border-radius:28px;overflow:hidden;box-shadow:0 25px 65px #25314a1a}
+.story-image video{width:100%;height:100%;object-fit:cover}
+.story-image:after{content:"";position:absolute;inset:0;border:9px solid #ffffff30;border-radius:28px;pointer-events:none}
+.story-stamp{
+ position:absolute;bottom:25px;right:-15px;background:var(--orange);color:white;
+ padding:19px 23px;border-radius:17px;font:800 17px Outfit;transform:rotate(-5deg);
+ box-shadow:0 12px 25px #ff762f40;
+}
+.story-text .section-copy{margin:20px 0 27px}
+.story-points{display:grid;gap:15px;margin-top:25px}
+.story-point{display:flex;gap:13px;align-items:center;font-size:14px;font-weight:700;color:#40506a}
+.check{width:27px;height:27px;border-radius:50%;background:#e6f7ef;color:#1b9d6a;display:grid;place-items:center}
+
+/* VIDEO EXPERIENCE */
+.video-section{padding:115px 0;background:#eaf1ff}
+.video-top{text-align:center;margin-bottom:40px}
+.video-top .section-copy{margin:0 auto}
+.big-video{
+ position:relative;width:100%;height:590px;border-radius:30px;overflow:hidden;
+ box-shadow:0 28px 70px #253e7025;background:#d9e4f6;
+}
+.big-video video{width:100%;height:100%;object-fit:cover}
+.video-caption{
+ position:absolute;left:30px;bottom:30px;background:#fffefaed;
+ padding:18px 23px;border-radius:16px;max-width:310px;
+ box-shadow:0 12px 35px #172b5520;
+}
+.video-caption small{font-weight:900;color:var(--orange);letter-spacing:2px}
+.video-caption h3{font-size:23px;color:var(--navy);margin-top:5px}
+
+/* FEATURES */
+.features{padding:125px 0;background:#fffdf9}
+.features-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:45px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.feature{
+ padding:30px 27px;border:1px solid #eee9e1;border-radius:22px;
+ background:white;transition:.35s;min-height:235px;
+ box-shadow:0 8px 30px #25314a06;
+}
+.feature:hover{transform:translateY(-9px);box-shadow:0 20px 40px #25314a12;border-color:#ffd1b5}
+.feature-icon{
+ width:55px;height:55px;border-radius:17px;display:grid;place-items:center;
+ font-size:26px;background:#fff0e5;margin-bottom:23px;
+}
+.feature:nth-child(2) .feature-icon,.feature:nth-child(5) .feature-icon{background:#eaf0ff}
+.feature:nth-child(3) .feature-icon,.feature:nth-child(6) .feature-icon{background:#e6f7ef}
+.feature h3{font-size:21px;color:var(--navy);margin-bottom:10px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* EXAM VIDEO */
+.exam-section{padding:120px 0;background:#fff1e5}
+.exam-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.exam-video{height:450px;border-radius:28px;overflow:hidden;box-shadow:0 25px 60px #c7794525}
+.exam-video video{width:100%;height:100%;object-fit:cover}
+.exam-list{display:grid;gap:17px;margin-top:28px}
+.exam-list div{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:#526078}
+.exam-list span{font-size:22px}
+
+/* BOT SHOWCASE */
+.bot-section{padding:125px 0;background:#f0f5ff;overflow:hidden}
+.bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.bot-copy .section-copy{margin:20px 0 25px}
+.bot-points{display:grid;gap:14px;margin:25px 0 30px}
+.bot-points div{display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px;color:#42516b}
+.phone-stage{height:600px;display:grid;place-items:center;position:relative}
+.phone-glow{position:absolute;width:380px;height:380px;border-radius:50%;background:#d8e5ff}
+.phone{
+ position:relative;z-index:2;width:285px;height:550px;border:9px solid #263c65;
+ background:#f5f7fb;border-radius:39px;overflow:hidden;
+ box-shadow:0 35px 75px #20375b35;transform:rotate(5deg);
+}
+.phone-top{height:62px;background:#fff;display:flex;align-items:center;padding:10px 16px;gap:10px;border-bottom:1px solid #e7eaf0}
+.phone-avatar{width:34px;height:34px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:white;font-weight:900}
+.phone-top strong{font-size:12px;color:var(--navy)}
+.phone-top small{display:block;font-size:9px;color:var(--green)}
+.chat-area{padding:15px 11px;background:#edf2f7;height:calc(100% - 62px)}
+.chat-date{text-align:center;font-size:9px;color:#8792a2;margin:8px}
+.chat-message{background:white;padding:12px;border-radius:12px 12px 12px 3px;margin:10px 0;font-size:10px;line-height:1.65;box-shadow:0 2px 6px #25314a0a}
+.chat-message strong{color:var(--navy);font-size:11px}
+.chat-message.orange-msg{background:#fff0e5}
+.chat-option{padding:8px;border:1px solid #dfe5ed;border-radius:8px;text-align:center;margin-top:6px;font-weight:800;color:#3456a1}
+.phone-float{
+ position:absolute;z-index:4;padding:14px 18px;border-radius:15px;
+ background:white;box-shadow:0 14px 40px #20375b17;font-size:12px;font-weight:800;
+}
+.phone-float.one{top:90px;right:0}
+.phone-float.two{bottom:85px;left:0}
+
+/* HOW */
+.how{padding:120px 0;background:#fffdf9}
+.how-head{text-align:center;margin-bottom:55px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step{text-align:center;padding:30px}
+.step-number{
+ width:68px;height:68px;margin:0 auto 23px;border-radius:22px;
+ display:grid;place-items:center;background:#fff0e5;color:var(--orange);
+ font:900 25px Outfit;transform:rotate(-5deg);
+}
+.step:nth-child(2) .step-number{background:#eaf0ff;color:var(--blue);transform:rotate(5deg)}
+.step:nth-child(3) .step-number{background:#e5f7ee;color:var(--green)}
+.step h3{font-size:22px;color:var(--navy);margin-bottom:10px}
+.step p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* FINAL */
+.final-ad{
+ padding:110px 0;background:linear-gradient(120deg,#ff762f,#ff9e53);
+ overflow:hidden;color:white;
+}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.final-ad h2{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-3px}
+.final-ad p{line-height:1.8;margin:20px 0 28px;max-width:480px;color:#fff6ef}
+.final-ad .btn{background:white;color:var(--orange)}
+.final-visual{height:350px;display:grid;place-items:center;position:relative}
+.final-visual .big-book{font-size:180px;filter:drop-shadow(0 25px 15px #8b351b45);animation:bookFly 4s infinite}
+.final-visual .mini{position:absolute;font-size:42px;animation:float 4s infinite}
+.final-visual .mini.a{top:25px;right:50px}
+.final-visual .mini.b{bottom:35px;left:50px}
+.final-visual .mini.c{top:60px;left:45px}
+
+/* FOOTER */
+footer{padding:65px 0 25px;background:#fffdf9}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:45px}
+.footer-about{max-width:340px}
+.footer-about p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:13px}
+.footer-links h4{font:800 14px Outfit;color:var(--navy);margin-bottom:15px}
+.footer-links a{display:block;font-size:13px;color:var(--muted);margin:11px 0}
+.footer-links a:hover{color:var(--orange)}
+.copyright{border-top:1px solid #eee9e1;padding-top:22px;color:#8992a0;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-35px);transition:opacity .8s,transform .8s}
+.reveal-left.show{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(35px);transition:opacity .8s,transform .8s}
+.reveal-right.show{opacity:1;transform:translateX(0)}
+
+@media(max-width:850px){
+ .hero{padding-top:130px;min-height:auto}
+ .hero-grid,.story-grid,.exam-grid,.bot-grid,.final-grid{grid-template-columns:1fr}
+ .hero-art{height:460px}
+ .story-grid{gap:35px}
+ .story-image{height:380px}
+ .features-head{display:block}
+ .features-grid{grid-template-columns:repeat(2,1fr)}
+ .big-video{height:430px}
+ .exam-grid{gap:35px}
+ .exam-video{height:360px}
+ .phone-stage{height:580px}
+ .phone-float.one{right:5%}
+ .phone-float.two{left:5%}
+ .final-visual{height:260px}
+ .final-visual .big-book{font-size:130px}
+}
+@media(max-width:600px){
+ .container{width:91%}
+ nav{padding:13px 0}
+ .brand{font-size:24px}
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:4.5%;width:91%;
+  background:white;padding:22px;border-radius:18px;
+  box-shadow:0 15px 35px #172b551a;flex-direction:column;align-items:stretch;gap:19px;
+ }
+ .nav-links.open{display:flex}
+ .nav-links .btn{width:100%}
+ .hero{padding:120px 0 45px}
+ .hero h1{font-size:56px;letter-spacing:-3px}
+ .hero-copy p{font-size:14px}
+ .hero-art{height:370px;margin-top:10px}
+ .art-circle{width:300px;height:300px}
+ .book-wrap{width:240px;height:190px}
+ .book-page{padding:17px 12px}
+ .book-page h3{font-size:19px}
+ .book-page p{font-size:8px}
+ .book-cover strong{font-size:23px}
+ .float-item.book-small{font-size:38px;right:0}
+ .float-item.pencil{font-size:32px;left:0}
+ .float-item.star{font-size:27px;left:0}
+ .float-item.cap{font-size:35px;right:0}
+ .art-note{bottom:5px;font-size:10px}
+ .story,.video-section,.features,.exam-section,.bot-section,.how{padding:80px 0}
+ .story-image{height:330px}
+ .story-stamp{right:0}
+ .section-heading{font-size:41px;letter-spacing:-1.5px}
+ .section-copy{font-size:14px}
+ .big-video{height:330px;border-radius:19px}
+ .video-caption{left:12px;bottom:12px;padding:13px 15px}
+ .video-caption h3{font-size:18px}
+ .features-grid{grid-template-columns:1fr}
+ .feature{min-height:auto;padding:25px}
+ .exam-video{height:290px}
+ .phone-stage{height:550px}
+ .phone{transform:scale(.91) rotate(3deg)}
+ .phone-float{font-size:10px;padding:11px}
+ .steps{grid-template-columns:1fr;gap:5px}
+ .step{padding:22px}
+ .final-ad{padding:80px 0}
+ .final-ad h2{font-size:48px}
+ .footer-top{gap:30px}
+ .copyright{display:block;line-height:2}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+ <div class="intro-logo">TEACH<span>ER.</span></div>
+ <div class="intro-sub">A SMARTER WAY TO LEARN</div>
+ <div class="intro-line"><span></span></div>
+</div>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#home" class="brand">TEACH<span>ER.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#about">About</a>
+   <a href="#features">Features</a>
+   <a href="#how">How It Works</a>
+   <a href="https://t.me/Teacher_Academy_Bot" target="_blank" class="btn btn-primary">Meet TEACHER ↗</a>
+  </div>
+ </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy reveal-left">
+   <div class="hero-tag"><span class="live-dot"></span> YOUR LEARNING COMPANION ON TELEGRAM</div>
+   <h1>Learning can be <span class="highlight">smarter.</span></h1>
+   <p>Imagine having revision, practice questions, daily challenges and a learning community right inside Telegram. That's TEACHER.</p>
+   <div class="hero-actions">
+    <a href="https://t.me/Teacher_Academy_Bot" target="_blank" class="btn btn-primary">Start Learning ↗</a>
+    <a href="#features" class="btn btn-outline">Explore Features ↓</a>
+   </div>
+   <div class="hero-proof">
+    <div class="proof-icons"><span>📚</span><span>✏️</span><span>🎓</span></div>
+    <span>Learn. Practise. Improve. Repeat.</span>
+   </div>
+  </div>
+
+  <div class="hero-art reveal-right">
+   <div class="art-circle"></div>
+   <span class="float-item book-small">📚</span>
+   <span class="float-item pencil">✏️</span>
+   <span class="float-item star">✨</span>
+   <span class="float-item cap">🎓</span>
+
+   <div class="book-wrap">
+    <div class="book">
+     <div class="book-page">
+      <div class="book-label">YOUR NEXT CHAPTER</div>
+      <h3>Learn<br>Something<br>New.</h3>
+      <p>Every question is an opportunity to understand more.</p>
+      <div class="book-lines"></div><div class="book-lines"></div><div class="book-lines"></div>
+     </div>
+     <div class="book-page right">
+      <div class="book-label">TEACHER ACADEMY</div>
+      <h3>Practice.<br>Grow.<br>Repeat.</h3>
+      <p>Build knowledge one day at a time.</p>
+      <div class="book-lines"></div><div class="book-lines"></div><div class="book-lines"></div>
+     </div>
+     <div class="book-spine"></div>
+     <div class="book-cover"><strong>TEACHER</strong><small>LEARN WITHOUT LIMITS</small></div>
+    </div>
+   </div>
+   <div class="art-note">📖 A new way to learn<span>Made for curious minds</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker">
+ <div class="ticker-track">
+  <span>LEARN SMARTER ✦</span><span>PRACTISE DAILY ✦</span><span>CHALLENGE YOURSELF ✦</span><span>GROW TOGETHER ✦</span>
+  <span>LEARN SMARTER ✦</span><span>PRACTISE DAILY ✦</span><span>CHALLENGE YOURSELF ✦</span><span>GROW TOGETHER ✦</span>
+ </div>
+</div>
+
+<section class="story" id="about">
+ <div class="container story-grid">
+  <div class="story-image reveal-left">
+   <video autoplay muted loop playsinline preload="metadata">
+    <source src="assets/teacher-classroom.mp4" type="video/mp4">
+   </video>
+   <div class="story-stamp">THE FUTURE OF REVISION ✨</div>
+  </div>
+  <div class="story-text reveal-right">
+   <span class="eyebrow">MEET YOUR NEW STUDY PARTNER</span>
+   <h2 class="section-heading">More than just a bot. <span class="orange">A learning experience.</span></h2>
+   <p class="section-copy">TEACHER brings learning closer to students. Whether you're revising alone or learning with friends in a Telegram group, there's always something new to discover.</p>
+   <div class="story-points">
+    <div class="story-point"><span class="check">✓</span> Practice questions and explanations</div>
+    <div class="story-point"><span class="check">✓</span> Daily learning challenges</div>
+    <div class="story-point"><span class="check">✓</span> Individual and group learning</div>
+    <div class="story-point"><span class="check">✓</span> Motivation to keep improving</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="video-section">
+ <div class="container">
+  <div class="video-top reveal">
+   <span class="eyebrow">MAKE EVERY STUDY SESSION COUNT</span>
+   <h2 class="section-heading">Turn your screen time into <span class="orange">learning time.</span></h2>
+   <p class="section-copy">A little practice every day can make a big difference. TEACHER makes it easier to keep going.</p>
+  </div>
+  <div class="big-video reveal">
+   <video autoplay muted loop playsinline preload="metadata">
+    <source src="assets/videos/learning.mp4" type="video/mp4">
+   </video>
+   <div class="video-caption">
+    <small>YOUR LEARNING JOURNEY</small>
+    <h3>Small steps. Bigger possibilities.</h3>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <div class="container">
+  <div class="features-head reveal">
+   <div>
+    <span class="eyebrow">WHAT MAKES TEACHER SPECIAL</span>
+    <h2 class="section-heading">Everything you need<br>to <span class="orange">keep growing.</span></h2>
+   </div>
+   <p class="section-copy">Useful learning tools, friendly competition and a community that keeps you motivated.</p>
+  </div>
+
+  <div class="features-grid">
+   <article class="feature reveal">
+    <div class="feature-icon">📚</div>
+    <h3>Past Questions</h3>
+    <p>Practise with exam-focused questions and build confidence through regular revision.</p>
+   </article>
+   <article class="feature reveal">
+    <div class="feature-icon">⚡</div>
+    <h3>Daily Challenges</h3>
+    <p>Test your knowledge with challenges designed to keep your mind active.</p>
+   </article>
+   <article class="feature reveal">
+    <div class="feature-icon">🏆</div>
+    <h3>Leaderboards</h3>
+    <p>Track your progress and enjoy friendly competition with other learners.</p>
+   </article>
+   <article class="feature reveal">
+    <div class="feature-icon">📖</div>
+    <h3>Study Notes</h3>
+    <p>Explore learning materials and helpful explanations as you revise.</p>
+   </article>
+   <article class="feature reveal">
+    <div class="feature-icon">👥</div>
+    <h3>Group Learning</h3>
+    <p>Bring TEACHER into your Telegram group and make revision a shared experience.</p>
+   </article>
+   <article class="feature reveal">
+    <div class="feature-icon">🌟</div>
+    <h3>Daily Motivation</h3>
+    <p>Get encouraging messages and reminders to stay consistent with your learning.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="exam-section">
+ <div class="container exam-grid">
+  <div class="reveal-left">
+   <span class="eyebrow">PREPARE WITH PURPOSE</span>
+   <h2 class="section-heading">Your next exam deserves your <span class="orange">best effort.</span></h2>
+   <p class="section-copy">Make revision part of your routine. Work through questions, learn from explanations and keep improving your understanding.</p>
+   <div class="exam-list">
+    <div><span>🎯</span> Build a consistent revision habit</div>
+    <div><span>🧠</span> Strengthen your understanding</div>
+    <div><span>📈</span> Follow your learning progress</div>
+   </div>
+  </div>
+  <div class="exam-video reveal-right">
+   <video autoplay muted loop playsinline preload="metadata">
+    <source src="assets/videos/exams.mp4" type="video/mp4">
+   </video>
+  </div>
+ </div>
+</section>
+
+<section class="bot-section">
+ <div class="container bot-grid">
+  <div class="bot-copy reveal-left">
+   <span class="eyebrow">RIGHT INSIDE TELEGRAM</span>
+   <h2 class="section-heading">Your study companion is just a <span class="orange">message away.</span></h2>
+   <p class="section-copy">No complicated setup. Open Telegram, meet TEACHER and explore the learning experience.</p>
+   <div class="bot-points">
+    <div><span>💬</span> Interact with the bot through Telegram</div>
+    <div><span>📝</span> Answer questions and learn from feedback</div>
+    <div><span>🏅</span> Take part in learning challenges</div>
+    <div><span>👨‍👩‍👧‍👦</span> Add TEACHER to your study group</div>
+   </div>
+   <a href="https://t.me/Teacher_Academy_Bot" target="_blank" class="btn btn-primary">Open TEACHER on Telegram ↗</a>
+  </div>
+
+  <div class="phone-stage reveal-right">
+   <div class="phone-glow"></div>
+   <div class="phone-float one">⚡ Daily Challenge</div>
+   <div class="phone-float two">🏆 Keep earning points!</div>
+   <div class="phone">
+    <div class="phone-top">
+     <div class="phone-avatar">T</div>
+     <div><strong>TEACHER ACADEMY</strong><small>● bot online</small></div>
+    </div>
+    <div class="chat-area">
+     <div class="chat-date">TODAY</div>
+     <div class="chat-message">
+      <strong>TEACHER 🎓</strong><br>
+      Welcome to TEACHER Academy!<br>
+      Ready to learn something new today?
+     </div>
+     <div class="chat-message orange-msg">
+      <strong>📚 Today's Question</strong><br>
+      Which organelle is responsible for producing most of the energy in a cell?
+      <div class="chat-option">A. Nucleus</div>
+      <div class="chat-option">B. Mitochondrion</div>
+      <div class="chat-option">C. Ribosome</div>
+      <div class="chat-option">D. Golgi apparatus</div>
+     </div>
+     <div class="chat-message">
+      <strong>TEACHER</strong><br>
+      Choose your answer and let's see what you know! ✨
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="container">
+  <div class="how-head reveal">
+   <span class="eyebrow">GET STARTED IN THREE STEPS</span>
+   <h2 class="section-heading">Simple to start.<br><span class="orange">Powerful to use.</span></h2>
+  </div>
+  <div class="steps">
+   <div class="step reveal">
+    <div class="step-number">01</div>
+    <h3>Open Telegram</h3>
+    <p>Visit the official TEACHER bot using the button below.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-number">02</div>
+    <h3>Start the Bot</h3>
+    <p>Tap Start and explore the learning features available to you.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-number">03</div>
+    <h3>Start Learning</h3>
+    <p>Practise questions, take challenges and keep growing.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="final-ad">
+ <div class="container final-grid">
+  <div class="reveal-left">
+   <span class="eyebrow" style="color:white">YOUR NEXT CHAPTER STARTS HERE</span>
+   <h2>Don't just prepare.<br>Prepare <span style="color:#ffe4c9">smarter.</span></h2>
+   <p>Bring a smarter learning experience to your Telegram. Start with TEACHER today, or add the bot to your study group.</p>
+   <div class="hero-actions">
+    <a href="https://t.me/Teacher_Academy_Bot" target="_blank" class="btn">Start Learning ↗</a>
+    <a href="https://t.me/Teacher_Academy_Bot?startgroup=true" target="_blank" class="btn btn-outline">Add to Your Group +</a>
+   </div>
+  </div>
+  <div class="final-visual reveal-right">
+   <span class="mini a">✨</span>
+   <span class="mini b">✏️</span>
+   <span class="mini c">🎓</span>
+   <div class="big-book">📚</div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-top">
+   <div class="footer-about">
+    <a href="#home" class="brand">TEACH<span>ER.</span></a>
+    <p>A smarter learning companion on Telegram. Learn, practise, challenge yourself and grow with TEACHER Academy.</p>
+   </div>
+   <div class="footer-links">
+    <h4>Explore</h4>
+    <a href="#about">About TEACHER</a>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+   </div>
+   <div class="footer-links">
+    <h4>Get Started</h4>
+    <a href="https://t.me/Teacher_Academy_Bot" target="_blank">Open Telegram Bot ↗</a>
+    <a href="https://t.me/Teacher_Academy_Bot?startgroup=true" target="_blank">Add to Your Group ↗</a>
+   </div>
+  </div>
+  <div class="copyright">
+   <span>© 2026 TEACHER Academy. Keep learning. Keep growing.</span>
+   <span>Made for learners everywhere ✨</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+const intro=document.getElementById('intro');
+window.addEventListener('load',()=>{
+ setTimeout(()=>intro.classList.add('hide'),2400);
+});
+
+const toggle=document.getElementById('menuToggle');
+const links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{
+ links.classList.toggle('open');
+ toggle.textContent=links.classList.contains('open')?'✕':'☰';
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  links.classList.remove('open');
+  toggle.textContent='☰';
+ });
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+
+document.querySelectorAll('video').forEach(video=>{
+ video.muted=true;
+ video.playsInline=true;
+ video.play().catch(()=>{});
+});
+</script>
+
+</body>
+</html>
